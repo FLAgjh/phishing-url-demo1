@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "dataset": "PhreshPhish",
+  "source_page": "https://huggingface.co/datasets/phreshphish/phreshphish",
+  "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "source_file": "data/test-002.parquet",
+  "source_file_page": "https://huggingface.co/datasets/phreshphish/phreshphish/blob/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-002.parquet",
+  "license": "CC BY 4.0",
+  "attribution": "Thomas Dalton, Hemanth Gowda, Girish Rao, Sachin Pargi, Alireza Hadj Khodabakhshi, Joseph Rombs, Stephan Jou, Manish Marwah. PhreshPhish, 2025.",
+  "paper": "https://arxiv.org/abs/2507.10854",
+  "local_projection_sha256": "b3e19dac5371a82bddec6a693497b05ec2d63dd13da69907fcb98c4829cb2193",
+  "selection_note": "人为挑选的教学案例，包含检出、漏检、正常放行和误报。不能据这些案例计算泛化表现。保留原始 URL 用于评分，展示时可失效化。收录日期和历史标签不代表网站当前状态。",
+  "cases": [
+    {
+      "id": "R01",
+      "name": "真实钓鱼 1 · HTTPS 根路径",
+      "url": "https://www.finnsabeck.shop",
+      "label": "phish",
+      "collected_date": "2025-10-29",
+      "target": "alohas",
+      "sample_sha256": "b4e5a70bc53a72db76008a2e1f6a1fcb5fffa960f8ccab169b541d53a41178cb",
+      "url_sha256": "b4e5a70bc53a72db76008a2e1f6a1fcb5fffa960f8ccab169b541d53a41178cb",
+      "source_row_0based": 0,
+      "purpose": "观察分组增强与两版基线的不同判定，不凭 HTTPS 写法直接放行。"
+    },
+    {
+      "id": "R02",
+      "name": "真实钓鱼 2 · 简短 HTTP 域名",
+      "url": "http://100304.xyz",
+      "label": "phish",
+      "collected_date": "2025-10-26",
+      "target": "crowncasinomelbourne",
+      "sample_sha256": "3bbb0517cb1738e391146539ef5bc6f634bbe6d33f0d944b289a02c07cb09f27",
+      "url_sha256": "3bbb0517cb1738e391146539ef5bc6f634bbe6d33f0d944b289a02c07cb09f27",
+      "source_row_0based": 25,
+      "purpose": "短网址也有历史钓鱼标注，观察各模型阈值与评分。"
+    },
+    {
+      "id": "R03",
+      "name": "真实钓鱼 3 · 托管平台子域名",
+      "url": "https://animated-dragon-6f7f95.netlify.app",
+      "label": "phish",
+      "collected_date": "2025-11-01",
+      "target": "genericwebmailphishing",
+      "sample_sha256": "0800abefc32c52651b0ebf17e7b1c057c88724c04e25d71606fa901197a8dc56",
+      "url_sha256": "0800abefc32c52651b0ebf17e7b1c057c88724c04e25d71606fa901197a8dc56",
+      "source_row_0based": 44,
+      "purpose": "这个完整 URL 被标为钓鱼，不能据此认定整个托管平台都恶意。"
+    },
+    {
+      "id": "R04",
+      "name": "真实钓鱼 4 · 多层路径",
+      "url": "https://ligagalaxy-esports.info/uadmin/adm.php",
+      "label": "phish",
+      "collected_date": "2025-10-31",
+      "target": "betwinner",
+      "sample_sha256": "f5af63bd3c3038b9811141bc7e7d87a464db4c14cbafdc9df5b500d63040e987",
+      "url_sha256": "f5af63bd3c3038b9811141bc7e7d87a464db4c14cbafdc9df5b500d63040e987",
+      "source_row_0based": 73,
+      "purpose": "展示域名、路径层级和字符结构，并对照三个模型。"
+    },
+    {
+      "id": "R05",
+      "name": "真实钓鱼 5 · 漏检案例",
+      "url": "https://www.barbiesequel.us",
+      "label": "phish",
+      "collected_date": "2025-10-30",
+      "target": "betwinner",
+      "sample_sha256": "302130e156a812a5bc1cf50809da5e5fc619c74a03b87a05409d443e5c3340f7",
+      "url_sha256": "302130e156a812a5bc1cf50809da5e5fc619c74a03b87a05409d443e5c3340f7",
+      "source_row_0based": 2,
+      "purpose": "数据集标为钓鱼，增强模型却判为正常倾向，用于解释漏检。"
+    },
+    {
+      "id": "R06",
+      "name": "正常对照 1 · 文章页面",
+      "url": "https://legalclarity.org/what-is-the-definition-of-sanction-in-law/",
+      "label": "benign",
+      "collected_date": "2025-10-23",
+      "target": null,
+      "sample_sha256": "a6e58231566b13bc45e128bee80e39160dc31415562872a6f1c62e510e62759b",
+      "url_sha256": "a6e58231566b13bc45e128bee80e39160dc31415562872a6f1c62e510e62759b",
+      "source_row_0based": 4,
+      "purpose": "数据集历史标签为正常，观察跨来源模型与 UCI 基线的差异。"
+    },
+    {
+      "id": "R07",
+      "name": "正常对照 2 · 误报案例",
+      "url": "https://irasutoya.jp/kiruto/",
+      "label": "benign",
+      "collected_date": "2025-10-08",
+      "target": null,
+      "sample_sha256": "7aebd22e5ec94b303c687c3cee0424cdfb861f4b3e699405428f10ae273c3b0c",
+      "url_sha256": "7aebd22e5ec94b303c687c3cee0424cdfb861f4b3e699405428f10ae273c3b0c",
+      "source_row_0based": 99,
+      "purpose": "数据集标为正常，增强模型却判为疑似钓鱼，用于解释误报。"
+    }
+  ]
+}

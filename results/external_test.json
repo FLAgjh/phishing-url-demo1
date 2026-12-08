@@ -1,0 +1,124 @@
+{
+  "source_name": "LegitPhish v2",
+  "doi": "10.17632/hx4m73v2sf.2",
+  "feature_version": "root-path-v2",
+  "audit": {
+    "raw_rows": 101219,
+    "raw_legitimate": 37540,
+    "raw_phishing": 63678,
+    "exact_duplicate_rows": 346,
+    "repeated_canonical_rows": 352,
+    "conflicting_keys": 0,
+    "invalid_rows": 79,
+    "rejection_reasons": {
+      "域名格式无效。": 14,
+      "请输入含域名或 IP 地址的有效网址。": 2,
+      "网址含空白、控制字符或反斜杠。": 53,
+      "主机或端口格式无效。": 8,
+      "请输入 HTTP 或 HTTPS 网址。": 1,
+      "无效或缺失标签": 1
+    },
+    "clean_rows": 100788,
+    "clean_phishing": 63412,
+    "source_sha256": "8685e7901c3b4e73eb43c106cb166cc932dd14f76960a032c713c2c32f09dbcd",
+    "source_page": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+    "excluded_rows": 38095,
+    "excluded_phishing": 994,
+    "excluded_groups": 36530,
+    "independent_rows": 62693,
+    "independent_phishing": 62418,
+    "independent_groups": 26241,
+    "group_overlap": 0,
+    "independent_benign_groups": 120,
+    "largest_benign_group_share": 0.3709090909090909,
+    "nonroot_share": {
+      "legitimate": 0.8981818181818182,
+      "phishing": 0.9976128680829248
+    }
+  },
+  "model_names": {
+    "lr": "逻辑回归",
+    "rf": "随机森林",
+    "xgb": "XGBoost",
+    "without_https": "随机森林（移除 HTTPS 标识）"
+  },
+  "winner": "rf",
+  "models": {
+    "lr": {
+      "threshold": 0.38482194347314347,
+      "accuracy": 0.9957252005806071,
+      "precision": 0.9959145893843159,
+      "recall": 0.9998077477650678,
+      "f1": 0.9978573712823793,
+      "roc_auc": 0.6137529675297627,
+      "fpr": 0.9309090909090909,
+      "tn": 19,
+      "fp": 256,
+      "fn": 12,
+      "tp": 62406,
+      "balanced_accuracy": 0.5344493284279884,
+      "model_sha256": "581b54c56a55e2d5d1b569f78e1964b34d6215feb5b6bcabb40261723b147f8c"
+    },
+    "rf": {
+      "threshold": 0.35594901068083956,
+      "accuracy": 0.9957890035570159,
+      "precision": 0.9958515492867855,
+      "recall": 0.9999359159216893,
+      "f1": 0.9978895532887795,
+      "roc_auc": 0.7130304195468091,
+      "fpr": 0.9454545454545454,
+      "tn": 15,
+      "fp": 260,
+      "fn": 4,
+      "tp": 62414,
+      "balanced_accuracy": 0.527240685233572,
+      "model_sha256": "f5bbc173f36ecfb31c7745c55e79e8877a70f036f20f21eaf4b49708ace74505"
+    },
+    "xgb": {
+      "threshold": 0.48998019099235535,
+      "accuracy": 0.9957890035570159,
+      "precision": 0.9958515492867855,
+      "recall": 0.9999359159216893,
+      "f1": 0.9978895532887795,
+      "roc_auc": 0.9838670954474089,
+      "fpr": 0.9454545454545454,
+      "tn": 15,
+      "fp": 260,
+      "fn": 4,
+      "tp": 62414,
+      "balanced_accuracy": 0.527240685233572,
+      "model_sha256": "a4aaa96afb62c9d94779dd83c981ba846130d0586ede64eda1adb069cbb4d9ee"
+    },
+    "without_https": {
+      "threshold": 0.19028731746842825,
+      "accuracy": 0.9956773483483005,
+      "precision": 0.9957245186095114,
+      "recall": 0.9999519369412669,
+      "f1": 0.9978337503297335,
+      "roc_auc": 0.5637098564225353,
+      "fpr": 0.9745454545454545,
+      "tn": 7,
+      "fp": 268,
+      "fn": 3,
+      "tp": 62415,
+      "balanced_accuracy": 0.5127032411979062,
+      "model_sha256": "d6fc0b4c37a42aa18431f3767e04323cbfe608454181c9933b4e9e8c983e9125"
+    }
+  },
+  "winner_risk": {
+    "low": {
+      "rows": 19,
+      "phishing": 4
+    },
+    "medium": {
+      "rows": 37,
+      "phishing": 35
+    },
+    "high": {
+      "rows": 62637,
+      "phishing": 62379
+    }
+  },
+  "all_phishing_baseline_f1": 0.9978019518667424,
+  "uci_protocol_sha256": "8f3c6a02d7136b6194b6fc04886e1e310710cd49fad4c85e5beeab315c018188"
+}

@@ -1,0 +1,358 @@
+{
+  "training": {
+    "rows": 326379,
+    "groups": 231104,
+    "benign": 192460,
+    "phishing": 133919,
+    "benign_groups": 164511,
+    "benign_nonroot": 44060,
+    "sources": {
+      "uci": 164423,
+      "url_phish": 66997,
+      "legitphish": 40716,
+      "wangchuk": 28018,
+      "phresh_train": 26225
+    },
+    "benign_root": 148400,
+    "https_phishing": 53854
+  },
+  "new_training": {
+    "rows": 93222,
+    "groups": 82563,
+    "benign": 77703,
+    "phishing": 15519,
+    "benign_groups": 71660,
+    "benign_nonroot": 25978,
+    "sources": {
+      "url_phish": 66997,
+      "phresh_train": 26225
+    },
+    "benign_root": 51725,
+    "https_phishing": 11758
+  },
+  "calibration": {
+    "rows": 8991,
+    "groups": 7274,
+    "benign": 5078,
+    "phishing": 3913,
+    "benign_groups": 4576,
+    "benign_nonroot": 4310,
+    "sources": {
+      "phresh_train": 8991
+    },
+    "benign_root": 768,
+    "https_phishing": 2962
+  },
+  "group_overlap": 0,
+  "seed": 73,
+  "training_weights": {
+    "uci": 0.1,
+    "legitphish": 0.075,
+    "wangchuk": 0.075,
+    "url_phish": 0.2,
+    "phresh_train": 0.55
+  },
+  "fpr_budget": 0.05,
+  "names": {
+    "previous": "上一版优化模型",
+    "recalibrated": "上一版仅重选阈值",
+    "refined": "扩充样本再训练"
+  },
+  "candidates": {
+    "source_balanced": {
+      "overall": {
+        "threshold": 0.7971718311309814,
+        "accuracy": 0.8060282504726949,
+        "precision": 0.9547169811320755,
+        "recall": 0.5819064656273959,
+        "f1": 0.7230866941886314,
+        "roc_auc": 0.929751737953099,
+        "fpr": 0.02126821583300512,
+        "tn": 4970,
+        "fp": 108,
+        "fn": 1636,
+        "tp": 2277,
+        "balanced_accuracy": 0.7803191248971953
+      },
+      "groups": {
+        "benign_root": {
+          "rows": 768,
+          "flagged": 38,
+          "rate": 0.049479166666666664
+        },
+        "benign_nonroot": {
+          "rows": 4310,
+          "flagged": 70,
+          "rate": 0.016241299303944315
+        },
+        "phish_http": {
+          "rows": 951,
+          "flagged": 523,
+          "rate": 0.5499474237644585
+        },
+        "phish_https": {
+          "rows": 2962,
+          "flagged": 1754,
+          "rate": 0.5921674544226874
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      },
+      "focus_multiplier": 1.0
+    },
+    "subgroup_weighted": {
+      "overall": {
+        "threshold": 0.751802384853363,
+        "accuracy": 0.8086975864753643,
+        "precision": 0.9278189621537261,
+        "recall": 0.607717863531817,
+        "f1": 0.7344039530574429,
+        "roc_auc": 0.9178087362320306,
+        "fpr": 0.036431666010240255,
+        "tn": 4893,
+        "fp": 185,
+        "fn": 1535,
+        "tp": 2378,
+        "balanced_accuracy": 0.7856430987607884
+      },
+      "groups": {
+        "benign_root": {
+          "rows": 768,
+          "flagged": 38,
+          "rate": 0.049479166666666664
+        },
+        "benign_nonroot": {
+          "rows": 4310,
+          "flagged": 147,
+          "rate": 0.03410672853828306
+        },
+        "phish_http": {
+          "rows": 951,
+          "flagged": 473,
+          "rate": 0.49737118822292326
+        },
+        "phish_https": {
+          "rows": 2962,
+          "flagged": 1905,
+          "rate": 0.6431465226198515
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      },
+      "focus_multiplier": 2.0
+    }
+  },
+  "chosen": "subgroup_weighted",
+  "validation": {
+    "previous": {
+      "overall": {
+        "threshold": 0.8561347126960754,
+        "accuracy": 0.7109331553775998,
+        "precision": 0.7742070116861436,
+        "recall": 0.4740608228980322,
+        "f1": 0.5880488191472499,
+        "roc_auc": 0.7747997832333361,
+        "fpr": 0.10653800708940528,
+        "tn": 4537,
+        "fp": 541,
+        "fn": 2058,
+        "tp": 1855,
+        "balanced_accuracy": 0.6837614079043134
+      },
+      "groups": {
+        "benign_root": {
+          "rows": 768,
+          "flagged": 205,
+          "rate": 0.2669270833333333
+        },
+        "benign_nonroot": {
+          "rows": 4310,
+          "flagged": 336,
+          "rate": 0.07795823665893271
+        },
+        "phish_http": {
+          "rows": 951,
+          "flagged": 844,
+          "rate": 0.8874868559411146
+        },
+        "phish_https": {
+          "rows": 2962,
+          "flagged": 1011,
+          "rate": 0.34132343011478733
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "recalibrated": {
+      "overall": {
+        "threshold": 0.968630313873291,
+        "accuracy": 0.6586586586586587,
+        "precision": 0.8857404021937842,
+        "recall": 0.24763608484538718,
+        "f1": 0.38705811863391254,
+        "roc_auc": 0.7747997832333361,
+        "fpr": 0.02461599054745963,
+        "tn": 4953,
+        "fp": 125,
+        "fn": 2944,
+        "tp": 969,
+        "balanced_accuracy": 0.6115100471489637
+      },
+      "groups": {
+        "benign_root": {
+          "rows": 768,
+          "flagged": 38,
+          "rate": 0.049479166666666664
+        },
+        "benign_nonroot": {
+          "rows": 4310,
+          "flagged": 87,
+          "rate": 0.020185614849187936
+        },
+        "phish_http": {
+          "rows": 951,
+          "flagged": 568,
+          "rate": 0.5972660357518401
+        },
+        "phish_https": {
+          "rows": 2962,
+          "flagged": 401,
+          "rate": 0.13538149898717083
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "refined": {
+      "overall": {
+        "threshold": 0.751802384853363,
+        "accuracy": 0.8086975864753643,
+        "precision": 0.9278189621537261,
+        "recall": 0.607717863531817,
+        "f1": 0.7344039530574429,
+        "roc_auc": 0.9178087362320306,
+        "fpr": 0.036431666010240255,
+        "tn": 4893,
+        "fp": 185,
+        "fn": 1535,
+        "tp": 2378,
+        "balanced_accuracy": 0.7856430987607884
+      },
+      "groups": {
+        "benign_root": {
+          "rows": 768,
+          "flagged": 38,
+          "rate": 0.049479166666666664
+        },
+        "benign_nonroot": {
+          "rows": 4310,
+          "flagged": 147,
+          "rate": 0.03410672853828306
+        },
+        "phish_http": {
+          "rows": 951,
+          "flagged": 473,
+          "rate": 0.49737118822292326
+        },
+        "phish_https": {
+          "rows": 2962,
+          "flagged": 1905,
+          "rate": 0.6431465226198515
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      },
+      "focus_multiplier": 2.0
+    }
+  },
+  "high_threshold": 0.9412743449211121,
+  "high_threshold_rule": "precision_99_coverage_cap",
+  "feature_version": "root-path-v2",
+  "new_sources": {
+    "url_phish": {
+      "raw_rows": 116600,
+      "raw_legitimate": 100000,
+      "raw_phishing": 16600,
+      "exact_duplicate_rows": 1369,
+      "repeated_canonical_rows": 1512,
+      "conflicting_keys": 0,
+      "invalid_rows": 10,
+      "rejection_reasons": {
+        "域名缺少公共后缀前的名称。": 2,
+        "域名格式无效。": 6,
+        "网址含格式错误的百分号编码。": 1,
+        "网址含空白、控制字符或反斜杠。": 1
+      },
+      "clean_rows": 115078,
+      "clean_phishing": 16536,
+      "source_sha256": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1",
+      "source_page": "https://data.mendeley.com/datasets/65z9twcx3r/1",
+      "rows_after_prior_domain_exclusion": 89238
+    },
+    "phresh_train": {
+      "raw_rows": 94602,
+      "raw_legitimate": 52479,
+      "raw_phishing": 42123,
+      "exact_duplicate_rows": 0,
+      "repeated_canonical_rows": 2,
+      "conflicting_keys": 0,
+      "invalid_rows": 50,
+      "rejection_reasons": {
+        "域名格式无效。": 44,
+        "网址含格式错误的百分号编码。": 2,
+        "主机或端口格式无效。": 1,
+        "网址超过 16,384 个字符。": 1,
+        "网址含空白、控制字符或反斜杠。": 2
+      },
+      "clean_rows": 94550,
+      "clean_phishing": 42074,
+      "source_sha256": "3464ce75778a018342a5379ef1a3309163a85f79c16cc0dbb47a9452a862e918",
+      "source_page": "https://huggingface.co/datasets/phreshphish/phreshphish",
+      "rows_after_prior_domain_exclusion": 35260
+    }
+  },
+  "phresh_revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "phresh_train_shards": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55
+  ],
+  "phresh_fresh_test_shards": [
+    2,
+    4,
+    6,
+    8,
+    11,
+    13,
+    15,
+    17,
+    19
+  ],
+  "previous_model_sha256": "d1ad28ceae2643f1c8f9b2fef4b01b2bcb5ea48cfc5a7bba267c889ab8056740",
+  "model_sha256": "d128486a62b98e7fd3772c553693439067e7512d4ef0d843c3145cb5d6e4b29a"
+}

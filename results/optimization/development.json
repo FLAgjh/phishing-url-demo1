@@ -1,0 +1,220 @@
+{
+  "feature_version": "root-path-v2",
+  "baseline_hashes": {
+    "protocol": "8f3c6a02d7136b6194b6fc04886e1e310710cd49fad4c85e5beeab315c018188",
+    "rf": "f5bbc173f36ecfb31c7745c55e79e8877a70f036f20f21eaf4b49708ace74505",
+    "xgb": "a4aaa96afb62c9d94779dd83c981ba846130d0586ede64eda1adb069cbb4d9ee"
+  },
+  "group_seed": 57,
+  "fpr_budget": 0.05,
+  "domain_cap_train": 100,
+  "domain_cap_validation": 50,
+  "sources": {
+    "uci": {
+      "raw_rows": 235795,
+      "raw_legitimate": 134850,
+      "raw_phishing": 100945,
+      "exact_duplicate_rows": 425,
+      "repeated_canonical_rows": 900,
+      "conflicting_keys": 1,
+      "invalid_rows": 5,
+      "rejection_reasons": {
+        "域名格式无效。": 5
+      },
+      "clean_rows": 234889,
+      "clean_phishing": 100040,
+      "source_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+      "source_page": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset"
+    },
+    "legitphish": {
+      "raw_rows": 101219,
+      "raw_legitimate": 37540,
+      "raw_phishing": 63678,
+      "exact_duplicate_rows": 346,
+      "repeated_canonical_rows": 352,
+      "conflicting_keys": 0,
+      "invalid_rows": 79,
+      "rejection_reasons": {
+        "域名格式无效。": 14,
+        "请输入含域名或 IP 地址的有效网址。": 2,
+        "网址含空白、控制字符或反斜杠。": 53,
+        "主机或端口格式无效。": 8,
+        "请输入 HTTP 或 HTTPS 网址。": 1,
+        "无效或缺失标签": 1
+      },
+      "clean_rows": 100788,
+      "clean_phishing": 63412,
+      "source_sha256": "8685e7901c3b4e73eb43c106cb166cc932dd14f76960a032c713c2c32f09dbcd",
+      "source_page": "https://data.mendeley.com/datasets/hx4m73v2sf/2",
+      "rows_after_uci_domain_exclusion": 62693
+    },
+    "wangchuk": {
+      "raw_rows": 149726,
+      "raw_legitimate": 94919,
+      "raw_phishing": 54807,
+      "exact_duplicate_rows": 19949,
+      "repeated_canonical_rows": 21667,
+      "conflicting_keys": 0,
+      "invalid_rows": 54,
+      "rejection_reasons": {
+        "域名格式无效。": 35,
+        "网址超过 16,384 个字符。": 2,
+        "域名缺少公共后缀前的名称。": 5,
+        "网址含空白、控制字符或反斜杠。": 8,
+        "主机或端口格式无效。": 2,
+        "网址含格式错误的百分号编码。": 2
+      },
+      "clean_rows": 128005,
+      "clean_phishing": 53560,
+      "source_sha256": "fccce1a99282b3cd8a1fe08fa83350fe44f7afc4c8889a6d0a94ef9c4d7897e3",
+      "source_page": "https://data.mendeley.com/datasets/3jddhy2f6s/1",
+      "rows_after_uci_domain_exclusion": 61130
+    }
+  },
+  "training": {
+    "rows": 233157,
+    "groups": 148541,
+    "benign": 114757,
+    "phishing": 118400,
+    "benign_groups": 92851,
+    "benign_nonroot": 18082,
+    "sources": {
+      "uci": 164423,
+      "legitphish": 40716,
+      "wangchuk": 28018
+    }
+  },
+  "supplemental_training": {
+    "rows": 68734,
+    "groups": 25685,
+    "benign": 20362,
+    "phishing": 48372,
+    "benign_groups": 377,
+    "benign_nonroot": 18082,
+    "sources": {
+      "legitphish": 40716,
+      "wangchuk": 28018
+    }
+  },
+  "calibration": {
+    "rows": 19618,
+    "groups": 8563,
+    "benign": 3850,
+    "phishing": 15768,
+    "benign_groups": 126,
+    "benign_nonroot": 3375,
+    "sources": {
+      "legitphish": 13176,
+      "wangchuk": 6442
+    }
+  },
+  "train_calibration_overlap": 0,
+  "candidates": {
+    "same_depth": {
+      "threshold": 0.6878522038459778,
+      "accuracy": 0.8728208787847895,
+      "precision": 0.9866539561487131,
+      "recall": 0.853310502283105,
+      "f1": 0.9151504846114606,
+      "roc_auc": 0.9613416536532975,
+      "fpr": 0.04727272727272727,
+      "tn": 3668,
+      "fp": 182,
+      "fn": 2313,
+      "tp": 13455,
+      "balanced_accuracy": 0.9030188875051888,
+      "params": {
+        "max_depth": 3,
+        "n_estimators": 150,
+        "learning_rate": 0.05
+      }
+    },
+    "deeper": {
+      "threshold": 0.8561347126960754,
+      "accuracy": 0.8867366704047304,
+      "precision": 0.9863564555507683,
+      "recall": 0.8711314053779807,
+      "f1": 0.9251700680272109,
+      "roc_auc": 0.9707187333214731,
+      "fpr": 0.04935064935064935,
+      "tn": 3660,
+      "fp": 190,
+      "fn": 2032,
+      "tp": 13736,
+      "balanced_accuracy": 0.9108903780136657,
+      "params": {
+        "max_depth": 5,
+        "n_estimators": 300,
+        "learning_rate": 0.05
+      }
+    }
+  },
+  "chosen_candidate": "deeper",
+  "validation": {
+    "rf": {
+      "threshold": 0.35594901068083956,
+      "accuracy": 0.7802018554388827,
+      "precision": 0.8003670686942842,
+      "recall": 0.9679731100963977,
+      "f1": 0.8762271083299845,
+      "roc_auc": 0.5191520719260445,
+      "fpr": 0.9888311688311688,
+      "tn": 43,
+      "fp": 3807,
+      "fn": 505,
+      "tp": 15263,
+      "balanced_accuracy": 0.48957097063261446
+    },
+    "xgb": {
+      "threshold": 0.48998019099235535,
+      "accuracy": 0.7800999082475277,
+      "precision": 0.801167437946992,
+      "recall": 0.9661973617453069,
+      "f1": 0.8759774609015639,
+      "roc_auc": 0.8337925652480447,
+      "fpr": 0.9820779220779221,
+      "tn": 69,
+      "fp": 3781,
+      "fn": 533,
+      "tp": 15235,
+      "balanced_accuracy": 0.49205971983369234
+    },
+    "recalibrated": {
+      "threshold": 0.9994818568229675,
+      "accuracy": 0.5823733306147416,
+      "precision": 0.975995978383813,
+      "recall": 0.49251648909183154,
+      "f1": 0.654668071654373,
+      "roc_auc": 0.8337925652480447,
+      "fpr": 0.04961038961038961,
+      "tn": 3659,
+      "fp": 191,
+      "fn": 8002,
+      "tp": 7766,
+      "balanced_accuracy": 0.721453049740721
+    },
+    "optimized": {
+      "threshold": 0.8561347126960754,
+      "accuracy": 0.8867366704047304,
+      "precision": 0.9863564555507683,
+      "recall": 0.8711314053779807,
+      "f1": 0.9251700680272109,
+      "roc_auc": 0.9707187333214731,
+      "fpr": 0.04935064935064935,
+      "tn": 3660,
+      "fp": 190,
+      "fn": 2032,
+      "tp": 13736,
+      "balanced_accuracy": 0.9108903780136657
+    }
+  },
+  "names": {
+    "rf": "UCI 随机森林",
+    "xgb": "UCI XGBoost",
+    "recalibrated": "仅重选阈值",
+    "optimized": "补数据并重训"
+  },
+  "high_threshold": 0.9997788071632385,
+  "high_threshold_rule": "precision_99_coverage_cap",
+  "model_sha256": "d1ad28ceae2643f1c8f9b2fef4b01b2bcb5ea48cfc5a7bba267c889ab8056740"
+}

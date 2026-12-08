@@ -1,0 +1,52 @@
+真实历史案例 · PhreshPhish
+
+5 条数据集标注钓鱼样本与 2 条正常对照，包含漏检和误报，用于教学演示。
+这些案例由人工挑选，不用于计算总体准确率。历史标签与收录日期不代表站点当前状态。
+地址已作 hxxp、[.] 失效化展示。程序内部使用源数据的原始 URL 实时评分，不访问目标网站。
+
+真实钓鱼 1 · HTTPS 根路径
+hxxps://www[.]finnsabeck[.]shop
+历史标签 钓鱼　收录日期 2025-10-29
+分组增强模型评分 0.9739　分类阈值 0.7518　对照结果 正确检出
+观察分组增强与两版基线的不同判定，不凭 HTTPS 写法直接放行。
+
+真实钓鱼 2 · 简短 HTTP 域名
+hxxp://100304[.]xyz
+历史标签 钓鱼　收录日期 2025-10-26
+分组增强模型评分 0.9736　分类阈值 0.7518　对照结果 正确检出
+短网址也有历史钓鱼标注，观察各模型阈值与评分。
+
+真实钓鱼 3 · 托管平台子域名
+hxxps://animated-dragon-6f7f95[.]netlify[.]app
+历史标签 钓鱼　收录日期 2025-11-01
+分组增强模型评分 0.9487　分类阈值 0.7518　对照结果 正确检出
+这个完整 URL 被标为钓鱼，不能据此认定整个托管平台都恶意。
+
+真实钓鱼 4 · 多层路径
+hxxps://ligagalaxy-esports[.]info/uadmin/adm[.]php
+历史标签 钓鱼　收录日期 2025-10-31
+分组增强模型评分 0.9530　分类阈值 0.7518　对照结果 正确检出
+展示域名、路径层级和字符结构，并对照三个模型。
+
+真实钓鱼 5 · 漏检案例
+hxxps://www[.]barbiesequel[.]us
+历史标签 钓鱼　收录日期 2025-10-30
+分组增强模型评分 0.2226　分类阈值 0.7518　对照结果 漏检
+数据集标为钓鱼，增强模型却判为正常倾向，用于解释漏检。
+
+正常对照 1 · 文章页面
+hxxps://legalclarity[.]org/what-is-the-definition-of-sanction-in-law/
+历史标签 正常　收录日期 2025-10-23
+分组增强模型评分 0.0465　分类阈值 0.7518　对照结果 正常放行
+数据集历史标签为正常，观察跨来源模型与 UCI 基线的差异。
+
+正常对照 2 · 误报案例
+hxxps://irasutoya[.]jp/kiruto/
+历史标签 正常　收录日期 2025-10-08
+分组增强模型评分 0.7775　分类阈值 0.7518　对照结果 误报
+数据集标为正常，增强模型却判为疑似钓鱼，用于解释误报。
+
+来源 https://huggingface.co/datasets/phreshphish/phreshphish
+源文件 https://huggingface.co/datasets/phreshphish/phreshphish/blob/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-002.parquet
+许可 CC BY 4.0
+Thomas Dalton, Hemanth Gowda, Girish Rao, Sachin Pargi, Alireza Hadj Khodabakhshi, Joseph Rombs, Stephan Jou, Manish Marwah. PhreshPhish, 2025.

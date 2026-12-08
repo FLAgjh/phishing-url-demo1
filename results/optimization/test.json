@@ -1,0 +1,170 @@
+{
+  "source_name": "PhreshPhish v1.0.1",
+  "source_revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "test_shards": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "source": {
+    "raw_rows": 91335,
+    "raw_legitimate": 49547,
+    "raw_phishing": 41788,
+    "exact_duplicate_rows": 0,
+    "repeated_canonical_rows": 2,
+    "conflicting_keys": 0,
+    "invalid_rows": 62,
+    "rejection_reasons": {
+      "域名格式无效。": 59,
+      "网址含空白、控制字符或反斜杠。": 2,
+      "网址含格式错误的百分号编码。": 1
+    },
+    "clean_rows": 91271,
+    "clean_phishing": 41726,
+    "source_sha256": "87b87153cd33bb051345658fc3d233df0aac8b1c78df15530eac49346feadb88",
+    "source_page": "https://huggingface.co/datasets/phreshphish/phreshphish"
+  },
+  "heldout": {
+    "rows": 55938,
+    "groups": 35793,
+    "benign": 31954,
+    "phishing": 23984,
+    "benign_groups": 22445,
+    "benign_nonroot": 28088,
+    "sources": {
+      "phreshphish": 55938
+    }
+  },
+  "excluded_rows": 35333,
+  "overlap": 0,
+  "comparison": {
+    "rf": {
+      "threshold": 0.35594901068083956,
+      "accuracy": 0.4164253280417605,
+      "precision": 0.4143117232644661,
+      "recall": 0.8729152768512342,
+      "f1": 0.5619195877395459,
+      "roc_auc": 0.4714667633985863,
+      "fpr": 0.9262064217312387,
+      "tn": 2358,
+      "fp": 29596,
+      "fn": 3048,
+      "tp": 20936,
+      "balanced_accuracy": 0.4733544275599978
+    },
+    "xgb": {
+      "threshold": 0.48998019099235535,
+      "accuracy": 0.41352926454288674,
+      "precision": 0.4122433550851504,
+      "recall": 0.863950967311541,
+      "f1": 0.5581564486585497,
+      "roc_auc": 0.5326712893979142,
+      "fpr": 0.9245477874444514,
+      "tn": 2411,
+      "fp": 29543,
+      "fn": 3263,
+      "tp": 20721,
+      "balanced_accuracy": 0.4697015899335448
+    },
+    "recalibrated": {
+      "threshold": 0.9994818568229675,
+      "accuracy": 0.605867210125496,
+      "precision": 0.9275938189845475,
+      "recall": 0.08760006671114076,
+      "f1": 0.160082288849099,
+      "roc_auc": 0.5326712893979142,
+      "fpr": 0.0051323777930775485,
+      "tn": 31790,
+      "fp": 164,
+      "fn": 21883,
+      "tp": 2101,
+      "balanced_accuracy": 0.5412338444590316
+    },
+    "optimized": {
+      "threshold": 0.8561347126960754,
+      "accuracy": 0.7019378597733205,
+      "precision": 0.7892696051277993,
+      "recall": 0.41586057371581053,
+      "f1": 0.5447147811365064,
+      "roc_auc": 0.8020042677363554,
+      "fpr": 0.08333854916442386,
+      "tn": 29291,
+      "fp": 2663,
+      "fn": 14010,
+      "tp": 9974,
+      "balanced_accuracy": 0.6662610122756933
+    }
+  },
+  "benign_strata": {
+    "rf": {
+      "benign_root": {
+        "rows": 3866,
+        "flagged": 1508
+      },
+      "benign_nonroot": {
+        "rows": 28088,
+        "flagged": 28088
+      }
+    },
+    "xgb": {
+      "benign_root": {
+        "rows": 3866,
+        "flagged": 1455
+      },
+      "benign_nonroot": {
+        "rows": 28088,
+        "flagged": 28088
+      }
+    },
+    "recalibrated": {
+      "benign_root": {
+        "rows": 3866,
+        "flagged": 1
+      },
+      "benign_nonroot": {
+        "rows": 28088,
+        "flagged": 163
+      }
+    },
+    "optimized": {
+      "benign_root": {
+        "rows": 3866,
+        "flagged": 981
+      },
+      "benign_nonroot": {
+        "rows": 28088,
+        "flagged": 1682
+      }
+    }
+  },
+  "names": {
+    "rf": "UCI 随机森林",
+    "xgb": "UCI XGBoost",
+    "recalibrated": "仅重选阈值",
+    "optimized": "补数据并重训"
+  },
+  "development_sha256": "b14aab74cb67650b6a601c07bd57f8d7c73ee46f9d534e0bb24ed03a272e0e43",
+  "optimized_risk": {
+    "low": {
+      "rows": 43301,
+      "phishing": 14010
+    },
+    "medium": {
+      "rows": 12637,
+      "phishing": 9974
+    },
+    "high": {
+      "rows": 0,
+      "phishing": 0
+    }
+  }
+}

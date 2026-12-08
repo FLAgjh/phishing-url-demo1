@@ -1,0 +1,363 @@
+{
+  "methods": {
+    "full": "完整特征",
+    "no_flag": "仅移除 HTTPS 标识",
+    "no_prefix": "去协议前缀及标识"
+  },
+  "subgroups": {
+    "benign_root": "正常根路径",
+    "benign_nonroot": "正常子路径",
+    "phish_http": "钓鱼 HTTP",
+    "phish_https": "钓鱼 HTTPS",
+    "phish_unspecified": "钓鱼未显式声明协议"
+  },
+  "feature_version": "root-path-v2",
+  "uci_results_sha256": "93574d538fd10fe23231860a0e8d77a4e9814aa2465629fec9bb873a91a791ad",
+  "transfer_results_sha256": "ebcdb747bcddd5aeb1c0d239bbb7d103064a4e8c3ebcf383c2a9e4bb567ab1e5",
+  "uci": {
+    "full": {
+      "validation": {
+        "threshold": 0.35594901068083956,
+        "accuracy": 0.9714756052564357,
+        "precision": 0.9708750924867156,
+        "recall": 0.9618819139011062,
+        "f1": 0.966357580423794,
+        "roc_auc": 0.9908341948235786,
+        "fpr": 0.02140703020714886,
+        "tn": 19794,
+        "fp": 433,
+        "fn": 572,
+        "tp": 14434,
+        "balanced_accuracy": 0.9702374418469787
+      },
+      "test": {
+        "threshold": 0.35594901068083956,
+        "accuracy": 0.975874890017881,
+        "precision": 0.9684315023163468,
+        "recall": 0.9751432760229242,
+        "f1": 0.9717758002390756,
+        "roc_auc": 0.9936874593449645,
+        "fpr": 0.023582340436050824,
+        "tn": 19750,
+        "fp": 477,
+        "fn": 373,
+        "tp": 14633,
+        "balanced_accuracy": 0.9757804677934366
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 20227,
+          "flagged": 477,
+          "rate": 0.023582340436050824
+        },
+        "benign_nonroot": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        },
+        "phish_http": {
+          "rows": 8171,
+          "flagged": 8171,
+          "rate": 1.0
+        },
+        "phish_https": {
+          "rows": 6835,
+          "flagged": 6462,
+          "rate": 0.945427944403804
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "no_flag": {
+      "validation": {
+        "threshold": 0.19028731746842825,
+        "accuracy": 0.7430817699315982,
+        "precision": 0.6409964952164441,
+        "recall": 0.9019059043049447,
+        "f1": 0.749390919158361,
+        "roc_auc": 0.9065873922344841,
+        "fpr": 0.37474662579720175,
+        "tn": 12647,
+        "fp": 7580,
+        "fn": 1472,
+        "tp": 13534,
+        "balanced_accuracy": 0.7635796392538714
+      },
+      "test": {
+        "threshold": 0.19028731746842825,
+        "accuracy": 0.7449833962478358,
+        "precision": 0.6397307960083546,
+        "recall": 0.9184992669598827,
+        "f1": 0.7541790922272988,
+        "roc_auc": 0.916970569429485,
+        "fpr": 0.3837444999258417,
+        "tn": 12465,
+        "fp": 7762,
+        "fn": 1223,
+        "tp": 13783,
+        "balanced_accuracy": 0.7673773835170206
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 20227,
+          "flagged": 7762,
+          "rate": 0.3837444999258417
+        },
+        "benign_nonroot": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        },
+        "phish_http": {
+          "rows": 8171,
+          "flagged": 7102,
+          "rate": 0.8691714600416106
+        },
+        "phish_https": {
+          "rows": 6835,
+          "flagged": 6681,
+          "rate": 0.9774689100219459
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "no_prefix": {
+      "validation": {
+        "threshold": 0.1857842564627205,
+        "accuracy": 0.6655692106831663,
+        "precision": 0.5676958622138206,
+        "recall": 0.9005731040916967,
+        "f1": 0.6964005050114658,
+        "roc_auc": 0.8826816663786192,
+        "fpr": 0.5087753992188658,
+        "tn": 9936,
+        "fp": 10291,
+        "fn": 1492,
+        "tp": 13514,
+        "balanced_accuracy": 0.6958988524364154
+      },
+      "test": {
+        "threshold": 0.1857842564627205,
+        "accuracy": 0.6702239377855987,
+        "precision": 0.5713743836136047,
+        "recall": 0.90343862455018,
+        "f1": 0.7000232360003098,
+        "roc_auc": 0.889334818304843,
+        "fpr": 0.5027932960893855,
+        "tn": 10057,
+        "fp": 10170,
+        "fn": 1449,
+        "tp": 13557,
+        "balanced_accuracy": 0.7003226642303972
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 20227,
+          "flagged": 10170,
+          "rate": 0.5027932960893855
+        },
+        "benign_nonroot": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        },
+        "phish_http": {
+          "rows": 8171,
+          "flagged": 6800,
+          "rate": 0.8322114796230572
+        },
+        "phish_https": {
+          "rows": 6835,
+          "flagged": 6757,
+          "rate": 0.9885881492318946
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    }
+  },
+  "transfer": {
+    "full": {
+      "validation": {
+        "threshold": 0.8561347126960754,
+        "accuracy": 0.8867366704047304,
+        "precision": 0.9863564555507683,
+        "recall": 0.8711314053779807,
+        "f1": 0.9251700680272109,
+        "roc_auc": 0.9707187333214731,
+        "fpr": 0.04935064935064935,
+        "tn": 3660,
+        "fp": 190,
+        "fn": 2032,
+        "tp": 13736,
+        "balanced_accuracy": 0.9108903780136657
+      },
+      "test": {
+        "threshold": 0.8561347126960754,
+        "accuracy": 0.7019378597733205,
+        "precision": 0.7892696051277993,
+        "recall": 0.41586057371581053,
+        "f1": 0.5447147811365064,
+        "roc_auc": 0.8020042677363554,
+        "fpr": 0.08333854916442386,
+        "tn": 29291,
+        "fp": 2663,
+        "fn": 14010,
+        "tp": 9974,
+        "balanced_accuracy": 0.6662610122756933
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 3866,
+          "flagged": 981,
+          "rate": 0.2537506466632178
+        },
+        "benign_nonroot": {
+          "rows": 28088,
+          "flagged": 1682,
+          "rate": 0.05988322415266306
+        },
+        "phish_http": {
+          "rows": 5449,
+          "flagged": 4329,
+          "rate": 0.7944576986603047
+        },
+        "phish_https": {
+          "rows": 18535,
+          "flagged": 5645,
+          "rate": 0.3045589425411384
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "no_flag": {
+      "validation": {
+        "threshold": 0.7523204684257507,
+        "accuracy": 0.9056988479967377,
+        "precision": 0.9865753041532653,
+        "recall": 0.8948503297818367,
+        "f1": 0.9384768872630529,
+        "roc_auc": 0.9726622305903129,
+        "fpr": 0.04987012987012987,
+        "tn": 3658,
+        "fp": 192,
+        "fn": 1658,
+        "tp": 14110,
+        "balanced_accuracy": 0.9224900999558534
+      },
+      "test": {
+        "threshold": 0.7523204684257507,
+        "accuracy": 0.717401408702492,
+        "precision": 0.7629277077437613,
+        "recall": 0.4945797198132088,
+        "f1": 0.6001214206212688,
+        "roc_auc": 0.7967400338463945,
+        "fpr": 0.11535332039807222,
+        "tn": 28268,
+        "fp": 3686,
+        "fn": 12122,
+        "tp": 11862,
+        "balanced_accuracy": 0.6896131997075683
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 3866,
+          "flagged": 1273,
+          "rate": 0.32928091050181063
+        },
+        "benign_nonroot": {
+          "rows": 28088,
+          "flagged": 2413,
+          "rate": 0.08590857305610937
+        },
+        "phish_http": {
+          "rows": 5449,
+          "flagged": 3642,
+          "rate": 0.6683795191778308
+        },
+        "phish_https": {
+          "rows": 18535,
+          "flagged": 8220,
+          "rate": 0.4434852980847046
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    },
+    "no_prefix": {
+      "validation": {
+        "threshold": 0.7736763954162598,
+        "accuracy": 0.8904577428891834,
+        "precision": 0.9862886524316218,
+        "recall": 0.8758878741755454,
+        "f1": 0.9278156595344462,
+        "roc_auc": 0.973002736102051,
+        "fpr": 0.04987012987012987,
+        "tn": 3658,
+        "fp": 192,
+        "fn": 1957,
+        "tp": 13811,
+        "balanced_accuracy": 0.9130088721527078
+      },
+      "test": {
+        "threshold": 0.7736763954162598,
+        "accuracy": 0.7282705852908578,
+        "precision": 0.7797452229299363,
+        "recall": 0.5104236157438292,
+        "f1": 0.616974095353291,
+        "roc_auc": 0.8196258967506367,
+        "fpr": 0.10821806346623271,
+        "tn": 28496,
+        "fp": 3458,
+        "fn": 11742,
+        "tp": 12242,
+        "balanced_accuracy": 0.7011027761387982
+      },
+      "subgroups": {
+        "benign_root": {
+          "rows": 3866,
+          "flagged": 1211,
+          "rate": 0.3132436627004656
+        },
+        "benign_nonroot": {
+          "rows": 28088,
+          "flagged": 2247,
+          "rate": 0.07999857590430078
+        },
+        "phish_http": {
+          "rows": 5449,
+          "flagged": 3520,
+          "rate": 0.6459900899247568
+        },
+        "phish_https": {
+          "rows": 18535,
+          "flagged": 8722,
+          "rate": 0.47056919341785813
+        },
+        "phish_unspecified": {
+          "rows": 0,
+          "flagged": 0,
+          "rate": null
+        }
+      }
+    }
+  }
+}
